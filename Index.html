@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Graphic Design Script — Beginner Guide 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0c;
+      --paper: #f5f0e8;
+      --accent: #e84c1e;
+      --accent2: #f5b800;
+      --muted: #7a7469;
+      --line: #d9d3c7;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 64px 40px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "GD";
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 22vw, 260px);
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 7vw, 80px);
+      line-height: 1;
+      letter-spacing: 1px;
+      max-width: 700px;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--accent2); }
+    .hero-sub {
+      color: rgba(245,240,232,0.55);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      margin-bottom: 36px;
+    }
+
+    /* ── DOWNLOAD BUTTON ── */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 20px rgba(232,76,30,0.35);
+      position: relative;
+      z-index: 2;
+    }
+    .dl-btn:hover {
+      background: #cc3d12;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,76,30,0.45);
+    }
+    .dl-btn:active { transform: translateY(0); }
+    .dl-btn svg { flex-shrink: 0; }
+
+    /* ── STATS BAR ── */
+    .stats {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .stat {
+      flex: 1;
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .toc {
+      margin: 40px 0 32px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px 28px;
+    }
+    .toc-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 24px;
+    }
+    .toc-list li a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.1s;
+    }
+    .toc-list li a:hover { color: var(--accent); }
+    .toc-list li a::before {
+      content: attr(data-num);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      color: var(--accent);
+      min-width: 20px;
+    }
+
+    /* ── SECTION BLOCK ── */
+    .section-block {
+      margin-bottom: 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .section-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+    .section-body p {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #2a2820;
+    }
+    .section-body strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-body .highlight {
+      background: var(--accent2);
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    /* divider */
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--line);
+      margin: 40px 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.45);
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── DOWNLOAD SUCCESS TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-dot { width: 8px; height: 8px; background: #4caf50; border-radius: 50%; flex-shrink: 0; }
+
+    @media(max-width: 600px) {
+      .hero { padding: 40px 20px 36px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .stats { flex-wrap: wrap; }
+      .stat { min-width: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-tag">YouTube / Podcast Script</div>
+  <h1>Graphic Design <span>Kya Hota Hai?</span></h1>
+  <p class="hero-sub">Beginner Guide 2026 &nbsp;·&nbsp; Hindi/Urdu &nbsp;·&nbsp; ~1200 Words &nbsp;·&nbsp; 8–10 Min</p>
+  <button class="dl-btn" onclick="downloadScript()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Script Download Karo
+  </button>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-num">10</span><span class="stat-label">Sections</span></div>
+  <div class="stat"><span class="stat-num">1200</span><span class="stat-label">Words</span></div>
+  <div class="stat"><span class="stat-num">8–10</span><span class="stat-label">Minutes</span></div>
+  <div class="stat"><span class="stat-num">2026</span><span class="stat-label">Edition</span></div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#s0" data-num="00">Intro</a></li>
+      <li><a href="#s1" data-num="01">Graphic Design Kya Hai</a></li>
+      <li><a href="#s2" data-num="02">Kyun Seekhein?</a></li>
+      <li><a href="#s3" data-num="03">Types of Design</a></li>
+      <li><a href="#s4" data-num="04">CARP Principles</a></li>
+      <li><a href="#s5" data-num="05">Color Theory</a></li>
+      <li><a href="#s6" data-num="06">Typography</a></li>
+      <li><a href="#s7" data-num="07">Tools</a></li>
+      <li><a href="#s8" data-num="08">2026 Trends</a></li>
+      <li><a href="#s9" data-num="09">Beginner Roadmap</a></li>
+      <li><a href="#s10" data-num="10">Common Mistakes</a></li>
+      <li><a href="#s11" data-num="11">Outro</a></li>
+    </ul>
+  </div>
+
+  <!-- INTRO -->
+  <div class="section-block" id="s0">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <div class="section-title">INTRO</div>
+    </div>
+    <div class="section-body">
+      <p>Kya aapne kabhi socha hai ki koi logo itna simple kyun hota hai, phir bhi itna powerful lagta hai?</p>
+      <p>Ya koi poster dekhte ho aur dil karta hai — "yaar, yeh maine banaya hota toh..."</p>
+      <p>Agar yeh feelings familiar hain, toh aap bilkul sahi jagah aaye ho.</p>
+      <p>Aaj hum baat karenge — <strong>Graphic Design</strong> ke baare mein. Kya hota hai, kyun zaroori hai, aur aap 2026 mein isko kaise seekh sakte ho — bilkul scratch se.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S1 -->
+  <div class="section-block" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-title">GRAPHIC DESIGN KYA HAI?</div>
+    </div>
+    <div class="section-body">
+      <p>Seedha baat karte hain.</p>
+      <p>Graphic Design ek aisi skill hai jisme aap <strong>visuals ke zariye koi message deliver karte ho.</strong></p>
+      <p>Text, colors, images, shapes — yeh sab milake ek aisi cheez banate hain jo dekhne wale ke dimaag mein seedha jaaye.</p>
+      <p>Think karo jab aap koi brand ka logo dekhte ho — Nike ka swoosh, ya Apple ka apple — aur ek second mein samajh jaate ho ki yeh kya hai, aur kaisi feeling hai.</p>
+      <p>Yeh graphic design ka kaam hai. Simple lagta hai — lekin is simplicity ke peeche bahut thought hota hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S2 -->
+  <div class="section-block" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-title">GRAPHIC DESIGN KYUN SEEKHEIN?</div>
+    </div>
+    <div class="section-body">
+      <p>Ab 2026 mein yeh skill itni valuable kyun hai?</p>
+      <p>Kyunki <strong>har cheez visual ho gayi hai.</strong> Social media, YouTube thumbnails, brand logos, packaging, websites, ads, presentations — sab jagah design hai.</p>
+      <p>Ek freelancer graphic designer average mein <span class="highlight">30 se 80 dollar per hour</span> charge kar sakta hai.</p>
+      <p>Ek acchi design job mein 6 figures tak bhi pahunch sakte ho.</p>
+      <p>Aur agar aapka khud ka business hai, toh design seekhna aapko hazaron rupaye bachata hai jo aap kisi designer ko dete.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S3 -->
+  <div class="section-block" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-title">GRAPHIC DESIGN KI TYPES</div>
+    </div>
+    <div class="section-body">
+      <p>Graphic design ek broad field hai. Iske andar bohot saari specializations hoti hain.</p>
+      <p><strong>Logo & Brand Identity Design</strong> — Yeh sabse popular hai. Companies ke liye logo, color palette, aur visual identity banate hain.</p>
+      <p><strong>UI/UX Design</strong> — Apps aur websites ke screens design karna. Buttons, layouts, user experience — yeh sab is mein aata hai.</p>
+      <p><strong>Social Media Design</strong> — Instagram posts, YouTube thumbnails, reels covers — digital marketing ka core hissa.</p>
+      <p><strong>Print Design</strong> — Pamphlets, business cards, posters, banners — physical material ke liye design.</p>
+      <p><strong>Motion Graphics</strong> — Animated visuals jo video content mein use hote hain — jaise intro animations ya explainer videos.</p>
+      <p>Beginner ke liye suggestion? Pehle ek pe focus karo. Sabse zyada demand abhi bhi <strong>logo design</strong> aur <strong>social media design</strong> ki hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S4 -->
+  <div class="section-block" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-title">DESIGN KE BASIC PRINCIPLES — CARP</div>
+    </div>
+    <div class="section-body">
+      <p>Ab aate hain us cheez pe jo zyada log skip kar dete hain — aur phir struggle karte hain.</p>
+      <p><strong>Contrast.</strong> Do cheezein clearly alag dikhni chahiye. Light background pe dark text — yeh contrast hai. Agar sab ek jaisi value ka hai, toh design boring aur unreadable ho jaata hai.</p>
+      <p><strong>Alignment.</strong> Har element ko kisi cheez ke saath aligned hona chahiye. Random placement amateurish lagti hai. Grid use karo, cheezon ko line mein rakho.</p>
+      <p><strong>Repetition.</strong> Colors, fonts, shapes ko repeat karo consistency ke liye. Isse design professional aur polished lagta hai.</p>
+      <p><strong>Proximity.</strong> Related cheezein paas rakho, unrelated cheezein door. Isse viewer ka brain automatically groups samajhta hai.</p>
+      <p>Yeh chaar cheezein ek word mein yaad rakho: <span class="highlight">CARP.</span> Yeh seedha professional designers ke barabar kaam aata hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S5 -->
+  <div class="section-block" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-title">COLOR THEORY KI BASICS</div>
+    </div>
+    <div class="section-body">
+      <p>Color sirf "achha lagta hai" wali cheez nahi hai. Color ek <strong>psychological tool</strong> hai.</p>
+      <p><strong>Red</strong> — urgency, energy, passion. Sales aur food brands isko use karte hain.</p>
+      <p><strong>Blue</strong> — trust, professionalism, calm. Banks aur tech companies ka favorite.</p>
+      <p><strong>Yellow</strong> — optimism, warmth, creativity. Attention grab karta hai.</p>
+      <p><strong>Green</strong> — nature, health, growth. Eco brands aur wellness companies.</p>
+      <p><strong>Black</strong> — luxury, sophistication, power. Premium products.</p>
+      <p>Color combinations ke liye simple rule: <span class="highlight">60-30-10 rule.</span> 60% dominant color, 30% secondary, 10% accent.</p>
+      <p>Beginners ke liye best tool? <strong>coolors.co</strong> — ek click mein beautiful color palettes generate ho jaati hain.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S6 -->
+  <div class="section-block" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-title">TYPOGRAPHY</div>
+    </div>
+    <div class="section-body">
+      <p>Typography ka matlab hai fonts ka smart use.</p>
+      <p>Ek common beginner mistake — bohot zyada fonts use karna. Ek design mein <strong>maximum 2 fonts</strong> use karo. Ek heading ke liye, ek body text ke liye.</p>
+      <p><strong>Serif fonts</strong> — jaise Times New Roman — traditional aur formal feel dete hain.</p>
+      <p><strong>Sans-serif fonts</strong> — jaise Helvetica ya Poppins — modern aur clean lagte hain.</p>
+      <p><strong>Script fonts</strong> — handwriting style — creative projects mein achhe lagte hain, lekin body text ke liye kabhi use mat karo.</p>
+      <p>Font size ka bhi dhyan rakho. Hierarchy banao — heading bada, subheading medium, body text chota. Isse reader ki eye naturally guide hoti hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S7 -->
+  <div class="section-block" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-title">TOOLS JO SEEKHNE CHAHIYE</div>
+    </div>
+    <div class="section-body">
+      <p><strong>Adobe Illustrator</strong> — Industry standard logo aur vector design ke liye. Thoda learning curve hai, lekin professional world mein yahi use hota hai.</p>
+      <p><strong>Adobe Photoshop</strong> — Photo editing aur raster graphics ke liye. Social media visuals, posters, photo manipulations.</p>
+      <p><strong>Canva</strong> — Beginners ke liye best starting point. Free hai, easy hai, aur templates se kaam shuru kar sakte ho.</p>
+      <p><strong>Figma</strong> — UI/UX design ke liye number one tool. Collaborative hai, browser mein chalta hai, aur free plan kaafi achha hai.</p>
+      <p><strong>Adobe Express</strong> — Quick social media designs ke liye Canva ka alternative.</p>
+      <p>Meri recommendation? <span class="highlight">Canva se shuru karo,</span> phir Figma ya Illustrator pe move karo jab fundamentals clear ho jaayein.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S8 -->
+  <div class="section-block" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-title">2026 MEIN GRAPHIC DESIGN TRENDS</div>
+    </div>
+    <div class="section-body">
+      <p><strong>AI-assisted design</strong> — Midjourney, Adobe Firefly, aur Canva ke AI tools ab design process ka hissa ban gaye hain. Lekin tool AI hai, designer ka judgment aap ka hoga.</p>
+      <p><strong>Maximalism is back</strong> — 2024-25 mein minimalism ka raaj tha. Ab bold colors, layered textures, aur expressive typography trend mein hai.</p>
+      <p><strong>3D and depth</strong> — Flat design se aage, ab subtle 3D elements, shadows, aur depth wale designs zyada eye-catching lagte hain.</p>
+      <p><strong>Inclusive design</strong> — Accessibility — color blind users ke liye contrast, readable fonts — yeh ab optional nahi, expected hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S9 -->
+  <div class="section-block" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div class="section-title">BEGINNERS KE LIYE ROADMAP</div>
+    </div>
+    <div class="section-body">
+      <p><strong>Pehla mahina</strong> — Design principles seekho. CARP, color theory, typography. Canva pe roz ek design banao.</p>
+      <p><strong>Doosra-teesra mahina</strong> — Figma ya Illustrator mein kaam shuru karo. YouTube tutorials follow karo. Logo design practice karo.</p>
+      <p><strong>Chautha mahina</strong> — Portfolio banao. 5 se 10 projects — chaahe vo fictional brands ke liye ho. Behance ya Instagram pe upload karo.</p>
+      <p><strong>Paanchwa mahina aage</strong> — Pehla client lao. Fiverr, Upwork, ya local businesses approach karo. Real projects se seekhna kisi course se zyada fast hota hai.</p>
+      <p>Ek important baat — Portfolio mein ek project ke peeche ka thought process dikhao. Client sirf final design nahi, aapki thinking bhi khareedte hain.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- S10 -->
+  <div class="section-block" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div class="section-title">COMMON BEGINNER MISTAKES</div>
+    </div>
+    <div class="section-body">
+      <p>Bahut saare fonts mat use karo. Ek ya do kaafi hain.</p>
+      <p>White space se maat daro. Blank space design ka dushman nahi, dost hai.</p>
+      <p>Trends blindly mat copy karo. Pehle fundamentals mazboot karo, phir trends experiment karo.</p>
+      <p>Har jagah effects mat lagao. Drop shadows aur gradients tab powerful hote hain jab sparingly use ho.</p>
+      <p>Aur sabse badi galti — <strong>perfectionism mein fansna.</strong> Imperfect kaam publish karna, zero kaam publish karne se 100 guna better hai.</p>
+    </div>
+  </div>
+  <hr class="divider"/>
+
+  <!-- OUTRO -->
+  <div class="section-block" id="s11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <div class="section-title">OUTRO</div>
+    </div>
+    <div class="section-body">
+      <p>Toh yeh tha Graphic Design ka beginner guide 2026 ke liye.</p>
+      <p>Yaad rakho — graphic design ek skill hai, talent nahi. Aur skill seekhi jaati hai, practice se.</p>
+      <p>Aaj ek design banao. Chaahe bura ho. Publish karo. Kal better banao.</p>
+      <p>Isi tarah professionals bante hain.</p>
+      <p>Agar yeh video ya script helpful lagi, toh share karo kisi aise dost ke saath jo design seekhna chahta ho. Aur agar koi question ho, toh comment mein zaroor poochho.</p>
+      <p><strong>Milte hain agle episode mein.</strong></p>
+    </div>
+  </div>
+
+  <!-- BOTTOM DOWNLOAD BTN -->
+  <div style="text-align:center; margin-top: 56px;">
+    <button class="dl-btn" onclick="downloadScript()" style="font-size:16px; padding:16px 36px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Script Download Karo (.txt)
+    </button>
+    <p style="margin-top:12px; font-size:12px; color:var(--muted); letter-spacing:0.5px;">Free download · No signup required</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Graphic Design Beginner Guide 2026 &nbsp;·&nbsp; Script ~1200 Words &nbsp;·&nbsp; 8–10 Min Read
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-dot"></span>
+  Script successfully download ho gayi! ✓
+</div>
+
+<script>
+  const scriptText = `GRAPHIC DESIGN KYA HOTA HAI? — BEGINNER GUIDE 2026
+YouTube / Podcast Script | Hindi/Urdu
+=====================================================
+
+[INTRO]
+
+Kya aapne kabhi socha hai ki koi logo itna simple kyun hota hai, phir bhi itna powerful lagta hai?
+
+Ya koi poster dekhte ho aur dil karta hai — "yaar, yeh maine banaya hota toh..."
+
+Agar yeh feelings familiar hain, toh aap bilkul sahi jagah aaye ho.
+
+Aaj hum baat karenge — Graphic Design ke baare mein.
+
+Kya hota hai, kyun zaroori hai, aur aap 2026 mein isko kaise seekh sakte ho — bilkul scratch se.
+
+-----------------------------------------------------
+
+[SECTION 1 — GRAPHIC DESIGN KYA HAI?]
+
+Seedha baat karte hain.
+
+Graphic Design ek aisi skill hai jisme aap visuals ke zariye koi message deliver karte ho.
+
+Text, colors, images, shapes — yeh sab milake ek aisi cheez banate hain jo dekhne wale ke dimaag mein seedha jaaye.
+
+Think karo jab aap koi brand ka logo dekhte ho — Nike ka swoosh, ya Apple ka apple — aur ek second mein samajh jaate ho ki yeh kya hai, aur kaisi feeling hai.
+
+Yeh graphic design ka kaam hai.
+
+Simple lagta hai — lekin is simplicity ke peeche bahut thought hota hai.
+
+-----------------------------------------------------
+
+[SECTION 2 — GRAPHIC DESIGN KYUN SEEKHEIN?]
+
+Ab 2026 mein yeh skill itni valuable kyun hai?
+
+Kyunki har cheez visual ho gayi hai.
+
+Social media, YouTube thumbnails, brand logos, packaging, websites, ads, presentations — sab jagah design hai.
+
+Ek freelancer graphic designer average mein 30 se 80 dollar per hour charge kar sakta hai.
+
+Ek acchi design job mein 6 figures tak bhi pahunch sakte ho.
+
+Aur agar aapka khud ka business hai, toh design seekhna aapko hazaron rupaye bachata hai jo aap kisi designer ko dete.
+
+-----------------------------------------------------
+
+[SECTION 3 — GRAPHIC DESIGN KI TYPES]
+
+Graphic design ek broad field hai. Iske andar bohot saari specializations hoti hain.
+
+Logo & Brand Identity Design — Yeh sabse popular hai. Companies ke liye logo, color palette, aur visual identity banate hain.
+
+UI/UX Design — Apps aur websites ke screens design karna. Buttons, layouts, user experience — yeh sab is mein aata hai.
+
+Social Media Design — Instagram posts, YouTube thumbnails, reels covers — digital marketing ka core hissa.
+
+Print Design — Pamphlets, business cards, posters, banners — physical material ke liye design.
+
+Motion Graphics — Animated visuals jo video content mein use hote hain — jaise intro animations ya explainer videos.
+
+Beginner ke liye suggestion? Pehle ek pe focus karo. Sabse zyada demand abhi bhi logo design aur social media design ki hai.
+
+-----------------------------------------------------
+
+[SECTION 4 — DESIGN KE BASIC PRINCIPLES — CARP]
+
+Ab aate hain us cheez pe jo zyada log skip kar dete hain — aur phir struggle karte hain.
+
+Design ke fundamental principles.
+
+Pehla — Contrast. Do cheezein clearly alag dikhni chahiye. Light background pe dark text — yeh contrast hai. Agar sab ek jaisi value ka hai, toh design boring aur unreadable ho jaata hai.
+
+Doosra — Alignment. Har element ko kisi cheez ke saath aligned hona chahiye. Random placement amateurish lagti hai. Grid use karo, cheezon ko line mein rakho.
+
+Teesra — Repetition. Colors, fonts, shapes ko repeat karo consistency ke liye. Isse design professional aur polished lagta hai.
+
+Chautha — Proximity. Related cheezein paas rakho, unrelated cheezein door. Isse viewer ka brain automatically groups samajhta hai.
+
+Yeh chaar cheezein — Contrast, Alignment, Repetition, Proximity — ek word mein yaad rakho: CARP.
+
+Yeh seedha professional designers ke barabar kaam aata hai.
+
+-----------------------------------------------------
+
+[SECTION 5 — COLOR THEORY KI BASICS]
+
+Color sirf "achha lagta hai" wali cheez nahi hai.
+
+Color ek psychological tool hai.
+
+Red — urgency, energy, passion. Sales aur food brands isko use karte hain.
+
+Blue — trust, professionalism, calm. Banks aur tech companies ka favorite.
+
+Yellow — optimism, warmth, creativity. Attention grab karta hai.
+
+Green — nature, health, growth. Eco brands aur wellness companies.
+
+Black — luxury, sophistication, power. Premium products.
+
+Ab practically — color combinations kaise choose karein?
+
+Simple rule: 60-30-10 rule.
+
+60% dominant color, 30% secondary color, 10% accent color.
+
+Aur beginners ke liye best tool? coolors.co — ek click mein beautiful color palettes generate ho jaati hain.
+
+-----------------------------------------------------
+
+[SECTION 6 — TYPOGRAPHY]
+
+Typography ka matlab hai fonts ka smart use.
+
+Ek common beginner mistake — bohot zyada fonts use karna. Ek design mein maximum 2 fonts use karo. Ek heading ke liye, ek body text ke liye.
+
+Serif fonts — jaise Times New Roman — traditional aur formal feel dete hain.
+
+Sans-serif fonts — jaise Helvetica ya Poppins — modern aur clean lagte hain.
+
+Script fonts — handwriting style — creative projects mein achhe lagte hain, lekin body text ke liye kabhi use mat karo.
+
+Font size ka bhi dhyan rakho. Hierarchy banao — heading bada, subheading medium, body text chota. Isse reader ki eye naturally guide hoti hai.
+
+-----------------------------------------------------
+
+[SECTION 7 — TOOLS JO SEEKHNE CHAHIYE]
+
+Ab baat karte hain tools ki.
+
+Adobe Illustrator — Industry standard logo aur vector design ke liye. Thoda learning curve hai, lekin professional world mein yahi use hota hai.
+
+Adobe Photoshop — Photo editing aur raster graphics ke liye. Social media visuals, posters, photo manipulations.
+
+Canva — Beginners ke liye best starting point. Free hai, easy hai, aur templates se kaam shuru kar sakte ho. Professional level pe limited hai, lekin basics seekhne ke liye perfect.
+
+Figma — UI/UX design ke liye number one tool. Collaborative hai, browser mein chalta hai, aur free plan kaafi achha hai.
+
+Adobe Express — Quick social media designs ke liye Canva ka alternative.
+
+Meri recommendation? Canva se shuru karo principles seekhne ke liye. Phir Figma ya Illustrator pe move karo jab fundamentals clear ho jaayein.
+
+-----------------------------------------------------
+
+[SECTION 8 — 2026 MEIN GRAPHIC DESIGN TRENDS]
+
+Kuch trends jo 2026 mein dominate kar rahe hain:
+
+AI-assisted design — Midjourney, Adobe Firefly, aur Canva ke AI tools ab design process ka hissa ban gaye hain. Lekin tool AI hai, designer ka judgment aap ka hoga.
+
+Maximalism is back — 2024-25 mein minimalism ka raaj tha. Ab bold colors, layered textures, aur expressive typography trend mein hai.
+
+3D and depth — Flat design se aage, ab subtle 3D elements, shadows, aur depth wale designs zyada eye-catching lagte hain.
+
+Inclusive design — Accessibility — color blind users ke liye contrast, readable fonts — yeh ab optional nahi, expected hai.
+
+-----------------------------------------------------
+
+[SECTION 9 — BEGINNERS KE LIYE ROADMAP]
+
+Agar aap aaj se shuru karna chahte ho, toh yeh roadmap follow karo:
+
+Pehla mahina — Design principles seekho. CARP, color theory, typography. Canva pe roz ek design banao.
+
+Doosra-teesra mahina — Figma ya Illustrator mein kaam shuru karo. YouTube tutorials follow karo. Logo design practice karo.
+
+Chautha mahina — Portfolio banao. 5 se 10 projects — chaahe vo fictional brands ke liye ho. Behance ya Instagram pe upload karo.
+
+Paanchwa mahina aage — Pehla client lao. Fiverr, Upwork, ya local businesses approach karo. Real projects se seekhna kisi course se zyada fast hota hai.
+
+Ek important baat — Portfolio mein ek project ke peeche ka thought process dikhao. Client sirf final design nahi, aapki thinking bhi khareedte hain.
+
+-----------------------------------------------------
+
+[SECTION 10 — COMMON BEGINNER MISTAKES]
+
+Thodi honest advice.
+
+Bahut saare fonts mat use karo. Ek ya do kaafi hain.
+
+White space se maat daro. Blank space design ka dushman nahi, dost hai.
+
+Trends blindly mat copy karo. Pehle fundamentals mazboot karo, phir trends experiment karo.
+
+Har jagah effects mat lagao. Drop shadows aur gradients tab powerful hote hain jab sparingly use ho.
+
+Aur sabse badi galti — perfectionism mein fansna. Imperfect kaam publish karna, zero kaam publish karne se 100 guna better hai.
+
+-----------------------------------------------------
+
+[OUTRO]
+
+Toh yeh tha Graphic Design ka beginner guide 2026 ke liye.
+
+Yaad rakho — graphic design ek skill hai, talent nahi. Aur skill seekhi jaati hai, practice se.
+
+Aaj ek design banao. Chaahe bura ho. Publish karo. Kal better banao.
+
+Isi tarah professionals bante hain.
+
+Agar yeh video ya script helpful lagi, toh share karo kisi aise dost ke saath jo design seekhna chahta ho.
+
+Aur agar koi question ho, toh comment mein zaroor poochho.
+
+Milte hain agle episode mein.
+
+=====================================================
+Script Length: ~1200 words | Estimated Read/Record Time: 8-10 minutes
+`;
+
+  function downloadScript() {
+    const blob = new Blob([scriptText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Graphic_Design_Beginner_Guide_2026_Script.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    // Show toast
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
